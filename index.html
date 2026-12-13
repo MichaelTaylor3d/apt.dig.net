@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>apt.dig.net — DIG Network APT repository</title>
+    <meta
+      name="description"
+      content="Install the DIG Network ecosystem on Ubuntu/Debian with apt: dig-node, dig-store, dig-dns and dig-app. Signed APT repository."
+    />
+    <meta name="theme-color" content="#5800d6" />
+    <link rel="canonical" href="https://apt.dig.net/" />
+    <meta property="og:title" content="DIG Network APT repository" />
+    <meta
+      property="og:description"
+      content="Install the DIG Network ecosystem on Ubuntu/Debian with apt: dig-node, dig-store, dig-dns and dig-app. Signed APT repository."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://apt.dig.net/" />
+    <meta property="og:site_name" content="DIG Network APT repository" />
+    <meta property="og:image" content="https://apt.dig.net/og-image.svg" />
+    <meta property="og:image:alt" content="DIG Network APT repository wordmark" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="DIG Network APT repository" />
+    <meta
+      name="twitter:description"
+      content="Install the DIG Network ecosystem on Ubuntu/Debian with apt: dig-node, dig-store, dig-dns and dig-app. Signed APT repository."
+    />
+    <meta name="twitter:image" content="https://apt.dig.net/og-image.svg" />
+    <!-- Build-version exposure (CLAUDE.md §6.7): 0.5.0 is a build-time
+         token replaced by packaging/inject-site-version.sh from package.json (never
+         hand-maintained here). Read by the bug-report widget's auto-detect. -->
+    <meta name="app-version" content="0.5.0" />
+    <!-- Machine-readable entry point for agents (CLAUDE.md: agent-friendly by default). -->
+    <link rel="alternate" type="text/plain" href="https://apt.dig.net/llms.txt" />
+    <link rel="alternate" type="application/atom+xml" href="https://apt.dig.net/feed.xml" title="DIG Network APT repository — published packages" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "DIG Network APT repository",
+      "url": "https://apt.dig.net/",
+      "description": "Signed APT repository for the DIG Network ecosystem on Ubuntu/Debian: dig-node (the node service), dig-store (the store CLI), dig-dns (the local DNS responder) and dig-app (the headless app).",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Debian, Ubuntu",
+      "isAccessibleForFree": true,
+      "softwareVersion": "stable",
+      "publisher": {
+        "@type": "Organization",
+        "name": "DIG Network",
+        "url": "https://dig.net/"
+      }
+    }
+    </script>
+    <!-- Canonical DIG product type: Space Grotesk (display/body) + Space Mono (code). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    />
+    <style>
+      /* DIG product theme — clean WHITE surface with the canonical violet→magenta
+         accent (SYSTEM.md "Canonical terminology & branding"). Tokens mirror dig.net's
+         light tokens so apt.dig.net reads as part of one product, not a stray page. */
+      :root {
+        --dig-violet: #5800d6;
+        --dig-magenta: #ff00de;
+        --grad-brand: linear-gradient(115deg, #5800d6, #ff00de);
+        --bg: #ffffff;
+        --panel: #f3f1fb;
+        --fg1: #101132;
+        --fg2: #45417a;
+        --border: #e4e0f5;
+        --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+        --font-mono: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
+      }
+      * { box-sizing: border-box; }
+      body {
+        font: 16px/1.6 var(--font-display);
+        color: var(--fg1);
+        background: var(--bg);
+        max-width: 46rem;
+        margin: 0 auto;
+        padding: 3rem 1.2rem;
+      }
+      /* DIGHUb-family brandmark: the wordmark rendered in the brand gradient so the
+         page is unmistakably part of the DIG ecosystem. */
+      .brand {
+        display: inline-block;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        background: var(--grad-brand);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      header { margin-bottom: 2rem; }
+      .eyebrow {
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--dig-violet);
+      }
+      h1 { font-size: 1.9rem; margin: 0.3rem 0 0; letter-spacing: -0.02em; }
+      h2 {
+        font-size: 1.2rem;
+        margin-top: 2.4rem;
+        padding-bottom: 0.4rem;
+        border-bottom: 2px solid var(--border);
+      }
+      p { color: var(--fg2); }
+      a { color: var(--dig-violet); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      /* Links inline within body text (main content, not the header/footer nav)
+         must not rely on color alone (WCAG 1.4.1 Use of Color) — underline them
+         so they are distinguishable without color perception. */
+      main a { text-decoration: underline; text-underline-offset: 0.15em; }
+      main a:hover { text-decoration-thickness: 2px; }
+      strong { color: var(--fg1); }
+      pre {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        padding: 1rem 1.1rem;
+        border-radius: 14px;
+        overflow-x: auto;
+      }
+      /* A horizontally-scrollable region must itself be reachable by keyboard
+         (WCAG 2.1.1 / axe scrollable-region-focusable) so a keyboard-only user
+         can scroll it without a pointer. */
+      pre:focus-visible {
+        outline: 3px solid var(--dig-violet);
+        outline-offset: 2px;
+      }
+      code { font-family: var(--font-mono); font-size: 0.92em; }
+      pre code { color: var(--fg1); }
+      :not(pre) > code {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 0.1em 0.35em;
+      }
+      ul { color: var(--fg2); }
+      footer {
+        margin-top: 3rem;
+        padding-top: 1.2rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.85rem;
+        color: var(--fg2);
+      }
+      footer a { color: var(--fg2); }
+      .version-tag { margin-top: 0.6rem; font-size: 0.78rem; }
+      /* Architecture caveat: prominent enough that an arm64 reader cannot run the
+         amd64 command by mistake, since apt aborts wholesale on one missing package. */
+      .note {
+        border-left: 3px solid var(--border);
+        padding: 0.1rem 0 0.1rem 0.9rem;
+        color: var(--fg2);
+      }
+
+      /* ---------- skip link + focus visibility (WCAG 2.2 AA: 2.4.1, 2.4.11) ---------- */
+      .skip-link {
+        position: absolute;
+        top: -48px;
+        left: 12px;
+        z-index: 100;
+        background: var(--dig-violet);
+        color: #fff;
+        padding: 0.6rem 1.1rem;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: top 0.15s ease;
+      }
+      .skip-link:focus {
+        top: 12px;
+        text-decoration: none;
+      }
+      a:focus-visible,
+      [tabindex]:focus-visible {
+        outline: 3px solid var(--dig-violet);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+      main:focus-visible { outline: none; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .skip-link { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header>
+      <div class="eyebrow"><span class="brand">DIGHUb</span> · DIG Network</div>
+      <h1 data-testid="title">DIG Network APT repository</h1>
+      <p>
+        Install the DIG ecosystem on Ubuntu/Debian with <code>apt</code>:
+        <strong>dig-node</strong> (the node service, run via systemd),
+        <strong>dig-store</strong> (the content-addressable store CLI),
+        <strong>dig-dns</strong> (the local DNS responder) and
+        <strong>dig-app</strong> (the headless app).
+      </p>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <h2>Add the repository</h2>
+      <pre data-testid="install-steps" tabindex="0" role="region" aria-label="Install commands (scrollable)"><code># 1. Trust the DIG signing key
+curl -fsSL https://apt.dig.net/dig.gpg | sudo gpg --dearmor -o /usr/share/keyrings/dig.gpg
+
+# 2. Add the apt source
+echo "deb [signed-by=/usr/share/keyrings/dig.gpg] https://apt.dig.net stable main" \
+  | sudo tee /etc/apt/sources.list.d/dig.list
+
+# 3. Install (x86_64 / amd64)
+sudo apt update
+sudo apt install dig-node dig-store dig-dns dig-app
+
+# 3b. On arm64, install only what is published for it (see below)
+sudo apt install dig-node dig-store
+
+# 4. The node runs as a systemd service
+systemctl status dig-node</code></pre>
+
+      <p data-testid="arch-note" class="note">
+        <strong>arm64:</strong> only <code>dig-node</code> and
+        <code>dig-store</code> are published for arm64 today.
+        <code>dig-dns</code> and <code>dig-app</code> are amd64-only, and
+        <code>apt</code> aborts the entire transaction when any named package is
+        unavailable — so asking for all four on arm64 installs
+        <em>nothing</em>. Install the two above; the others appear automatically
+        once upstream publishes arm64 builds.
+      </p>
+
+      <h2>What gets installed</h2>
+      <ul>
+        <li><code>dig-node</code> — the DIG node service. The package creates a
+          <code>dig-node</code> system account, a cache at
+          <code>/var/lib/dig-node</code>, and enables + starts
+          <code>dig-node.service</code> (loopback-bound on
+          <code>127.0.0.1:9778</code>). It serves the verified
+          <code>chia://</code> content a DIG browser or extension opens.</li>
+        <li><code>dig-dns</code> — the local DNS responder, packaged upstream
+          (binaries <code>dig-dns</code> and <code>digd</code>); amd64 only today.</li>
+        <li><code>dig-app</code> — the headless DIG app (amd64 only today).
+          The desktop build is not distributed through apt.</li>
+        <li><code>dig-store</code> — the <code>dig-store</code> CLI on your
+          <code>PATH</code> (with a transitional <code>digstore</code> alias).</li>
+      </ul>
+
+      <h2>Machine-readable</h2>
+      <ul>
+        <li><a href="/llms.txt">llms.txt</a> — agent entry point</li>
+        <li><a href="/sitemap.xml">sitemap.xml</a> — XML sitemap</li>
+        <li><a href="/robots.txt">robots.txt</a> — crawl policy</li>
+        <li><a href="/feed.xml">feed.xml</a> — Atom feed of currently published packages</li>
+        <li><a href="/dig.gpg">dig.gpg</a> — the signing public key</li>
+        <li><a href="/dists/stable/Release">dists/stable/Release</a> — repo metadata</li>
+      </ul>
+    </main>
+    <footer>
+      <nav aria-label="DIG Network sites">
+        <a href="https://dig.net">dig.net</a> ·
+        <a href="https://docs.dig.net/docs/run-a-node">docs.dig.net</a> ·
+        <a href="https://status.dig.net">status.dig.net</a> ·
+        <a href="https://discord.gg/v78aygUZt">Discord</a> ·
+        <a href="https://github.com/DIG-Network">GitHub</a>
+      </nav>
+      <p class="version-tag" data-testid="footer-app-version">v0.5.0</p>
+    </footer>
+    <script src="/version.js"></script>
+    <!-- Shared DIG Network bug-report widget (CLAUDE.md §6.7) — files reports into
+         DIG-Network/apt.dig.net via the allowlisted repo name. -->
+    <script src="https://bugreport.dig.net/widget.js" data-repo="apt.dig.net" data-position="bottom-right" async></script>
+  </body>
+</html>
